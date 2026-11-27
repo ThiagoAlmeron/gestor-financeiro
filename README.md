@@ -68,6 +68,10 @@ gestor-financeiro/
 
 **Pré-requisitos:** Node.js 18.19 ou superior (recomendado 20 ou 22) e um MongoDB: local (MongoDB Community, padrão `mongodb://127.0.0.1:27017`) ou um cluster gratuito no MongoDB Atlas.
 
+### Atalho no Windows
+
+Com o Node.js e o MongoDB prontos, dê dois cliques em **`iniciar.bat`** na raiz do projeto. Ele instala as dependências, cria o `backend/.env`, oferece popular o banco com exemplos e abre a API e o Angular em duas janelas. Os passos manuais estão abaixo.
+
 ### 1. Backend
 
 ```bash
