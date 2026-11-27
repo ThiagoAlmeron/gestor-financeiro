@@ -1,0 +1,63 @@
+<section class="painel">
+  <div class="cabecalho">
+    <h2>Movimentações</h2>
+
+    <div class="filtros">
+      <select [ngModel]="filtros.tipo" (ngModelChange)="mudarTipo($event)" aria-label="Filtrar por tipo">
+        <option value="">Todos os tipos</option>
+        <option value="receita">Entradas</option>
+        <option value="despesa">Saídas</option>
+      </select>
+
+      <select [ngModel]="filtros.categoria" (ngModelChange)="mudarCategoria($event)" aria-label="Filtrar por categoria">
+        <option value="">Todas as categorias</option>
+        @for (c of categoriasDoFiltro; track c.nome) {
+          <option [value]="c.nome">{{ c.nome }}</option>
+        }
+      </select>
+
+      @if (filtros.tipo || filtros.categoria) {
+        <button type="button" class="secundario" (click)="limparFiltros()">Limpar filtros</button>
+      }
+    </div>
+  </div>
+
+  @if (movimentacoes.length === 0) {
+    <p class="vazio">
+      {{ filtros.tipo || filtros.categoria ? 'Nenhuma movimentação para este filtro.' : 'Nenhuma movimentação cadastrada ainda.' }}
+    </p>
+  } @else {
+    <div class="tabela-rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th class="direita">Valor</th>
+            <th class="direita">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of movimentacoes; track m._id) {
+            <tr [style.border-left-color]="corDaCategoria(m.categoria)" [class.editando]="m._id === idEmEdicao">
+              <!-- 'UTC' evita que a data apareça um dia antes no fuso de Brasília -->
+              <td>{{ m.data | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+              <td>{{ m.descricao }}</td>
+              <td>
+                <span class="etiqueta" [style.background-color]="corDaCategoria(m.categoria)">{{ m.categoria }}</span>
+              </td>
+              <td class="direita valor" [class.receita]="m.tipo === 'receita'" [class.despesa]="m.tipo === 'despesa'">
+                {{ m.tipo === 'receita' ? '+' : '−' }} {{ m.valor | currency }}
+              </td>
+              <td class="direita acoes">
+                <button type="button" class="icone" (click)="editar.emit(m)" title="Editar">✏️</button>
+                <button type="button" class="icone" (click)="excluir.emit(m)" title="Excluir">🗑️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

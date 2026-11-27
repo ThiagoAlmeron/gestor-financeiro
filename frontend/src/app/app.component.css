@@ -1,0 +1,17 @@
+.topo { background: var(--primaria); color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.topo h1 { margin: 0; font-size: 1.35rem; }
+.carregando { font-size: .9rem; opacity: .85; }
+
+.conteudo { max-width: 1200px; margin: 0 auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+.grade { display: grid; grid-template-columns: 360px 1fr; gap: 1.25rem; align-items: start; }
+.coluna-lateral { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.alerta { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+          background: #ffebee; color: var(--negativo); border: 1px solid #ef9a9a;
+          border-radius: var(--raio); padding: .75rem 1rem; }
+.icone { background: none; border: none; cursor: pointer; color: inherit; font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .grade { grid-template-columns: 1fr; }
+}

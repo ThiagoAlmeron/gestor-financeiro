@@ -1,0 +1,36 @@
+<header class="topo">
+  <h1>💰 Gestor Financeiro Pessoal</h1>
+  @if (carregando()) {
+    <span class="carregando">Carregando…</span>
+  }
+</header>
+
+<main class="conteudo">
+  @if (mensagemErro()) {
+    <div class="alerta" role="alert">
+      <span>{{ mensagemErro() }}</span>
+      <button type="button" class="icone" (click)="mensagemErro.set('')" aria-label="Fechar">✕</button>
+    </div>
+  }
+
+  <app-resumo-saldo [resumo]="resumo()" />
+
+  <div class="grade">
+    <div class="coluna-lateral">
+      <app-form-movimentacao
+        [movimentacao]="emEdicao()"
+        (salvar)="aoSalvar($event)"
+        (cancelar)="aoCancelarEdicao()" />
+
+      <app-grafico-categorias [porCategoria]="resumo()?.porCategoria ?? []" />
+    </div>
+
+    <app-lista-movimentacoes
+      [movimentacoes]="movimentacoes()"
+      [filtros]="filtros()"
+      [idEmEdicao]="emEdicao()?._id ?? null"
+      (filtrar)="aoFiltrar($event)"
+      (editar)="aoEditar($event)"
+      (excluir)="aoExcluir($event)" />
+  </div>
+</main>

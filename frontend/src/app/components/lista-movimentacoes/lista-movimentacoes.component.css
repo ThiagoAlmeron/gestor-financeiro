@@ -1,0 +1,22 @@
+.cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+h2 { margin: 0; font-size: 1.15rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+     color: var(--texto-suave); padding: .5rem .75rem; border-bottom: 1px solid var(--borda); }
+td { padding: .6rem .75rem; border-bottom: 1px solid var(--borda); }
+tbody tr { border-left: 6px solid transparent; }
+tbody tr:hover { background: var(--fundo); }
+tbody tr.editando { background: #fff8e1; }
+
+.etiqueta { color: #fff; font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
+.direita { text-align: right; }
+.valor { font-weight: 700; white-space: nowrap; }
+.valor.receita { color: var(--positivo); }
+.valor.despesa { color: var(--negativo); }
+.acoes { white-space: nowrap; }
+.icone { background: none; border: none; cursor: pointer; font-size: 1rem; padding: .2rem .35rem; border-radius: 6px; }
+.icone:hover { background: var(--borda); }
+.vazio { color: var(--texto-suave); text-align: center; padding: 2rem 0; }

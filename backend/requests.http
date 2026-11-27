@@ -1,0 +1,56 @@
+### Requisições de exemplo (extensão "REST Client" do VS Code: clique em "Send Request")
+@api = http://localhost:3000/api
+
+### Saúde da API
+GET {{api}}/saude
+
+### Categorias por tipo
+GET {{api}}/categorias
+
+### Listar todas
+GET {{api}}/movimentacoes
+
+### Listar só despesas de Alimentação
+GET {{api}}/movimentacoes?tipo=despesa&categoria=Alimentação
+
+### Resumo (saldo, totais e totais por categoria)
+GET {{api}}/movimentacoes/resumo
+
+### Criar (201)
+POST {{api}}/movimentacoes
+Content-Type: application/json
+
+{
+  "descricao": "Pizza",
+  "valor": 72.5,
+  "tipo": "despesa",
+  "categoria": "Alimentação",
+  "data": "2026-11-27"
+}
+
+### Criar com dados inválidos (400)
+POST {{api}}/movimentacoes
+Content-Type: application/json
+
+{
+  "descricao": "",
+  "valor": -10,
+  "tipo": "receita",
+  "categoria": "Alimentação",
+  "data": "27/11/2026"
+}
+
+### Atualizar (troque o ID por um da listagem)
+PUT {{api}}/movimentacoes/COLE_O_ID_AQUI
+Content-Type: application/json
+
+{
+  "descricao": "Pizza de sexta",
+  "valor": 80,
+  "tipo": "despesa",
+  "categoria": "Lazer",
+  "data": "2026-11-27"
+}
+
+### Remover (204)
+DELETE {{api}}/movimentacoes/COLE_O_ID_AQUI

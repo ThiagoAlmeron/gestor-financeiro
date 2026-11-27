@@ -1,0 +1,58 @@
+<form class="painel" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+  <h2>{{ emEdicao ? 'Editar movimentação' : 'Nova movimentação' }}</h2>
+
+  <div class="tipos" role="radiogroup" aria-label="Tipo">
+    <label class="tipo receita" [class.ativo]="form.controls.tipo.value === 'receita'">
+      <input type="radio" formControlName="tipo" value="receita"> Entrada (receita)
+    </label>
+    <label class="tipo despesa" [class.ativo]="form.controls.tipo.value === 'despesa'">
+      <input type="radio" formControlName="tipo" value="despesa"> Saída (despesa)
+    </label>
+  </div>
+
+  <label>
+    Descrição
+    <input type="text" formControlName="descricao" maxlength="100" placeholder="Ex.: Supermercado">
+    @if (invalido('descricao')) {
+      <span class="erro">Informe uma descrição.</span>
+    }
+  </label>
+
+  <div class="linha">
+    <label>
+      Valor (R$)
+      <input type="number" formControlName="valor" min="0.01" step="0.01" placeholder="0,00">
+      @if (invalido('valor')) {
+        <span class="erro">Informe um valor maior que zero.</span>
+      }
+    </label>
+
+    <label>
+      Data
+      <input type="date" formControlName="data">
+      @if (invalido('data')) {
+        <span class="erro">Informe a data.</span>
+      }
+    </label>
+  </div>
+
+  <label>
+    Categoria
+    <select formControlName="categoria">
+      <option value="" disabled>Selecione…</option>
+      @for (c of categoriasDisponiveis; track c.nome) {
+        <option [value]="c.nome">{{ c.nome }}</option>
+      }
+    </select>
+    @if (invalido('categoria')) {
+      <span class="erro">Escolha uma categoria.</span>
+    }
+  </label>
+
+  <div class="acoes">
+    <button type="submit" class="primario">{{ emEdicao ? 'Salvar alterações' : 'Adicionar' }}</button>
+    @if (emEdicao) {
+      <button type="button" class="secundario" (click)="cancelar.emit()">Cancelar</button>
+    }
+  </div>
+</form>

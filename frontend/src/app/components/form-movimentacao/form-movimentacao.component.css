@@ -1,0 +1,15 @@
+form { display: flex; flex-direction: column; gap: .9rem; }
+h2 { margin: 0; font-size: 1.15rem; }
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; color: var(--texto-suave); }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+
+.tipos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.tipo { flex-direction: row; align-items: center; justify-content: center; gap: .4rem; cursor: pointer;
+        padding: .55rem; border: 2px solid var(--borda); border-radius: var(--raio); font-weight: 600; }
+.tipo input { margin: 0; }
+.tipo.receita.ativo { border-color: var(--positivo); color: var(--positivo); background: #e8f5e9; }
+.tipo.despesa.ativo { border-color: var(--negativo); color: var(--negativo); background: #ffebee; }
+
+.erro { color: var(--negativo); font-size: .8rem; }
+.acoes { display: flex; gap: .5rem; }
+.acoes button { flex: 1; }
