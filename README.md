@@ -70,7 +70,7 @@ gestor-financeiro/
 
 ### Atalho no Windows
 
-Com o Node.js e o MongoDB prontos, dê dois cliques em **`iniciar.bat`** na raiz do projeto. Ele instala as dependências, cria o `backend/.env`, oferece popular o banco com exemplos e abre a API e o Angular em duas janelas. Os passos manuais estão abaixo.
+Com o Node.js e o MongoDB prontos, dê dois cliques em **`iniciar.bat`** na raiz do projeto. Ele instala as dependências, cria o `backend/.env` (na primeira execução também popula o banco com exemplos) e abre a API e o Angular em duas janelas. Se for usar o Atlas, crie o `backend/.env` com a sua string antes de rodar. Os passos manuais estão abaixo.
 
 ### 1. Backend
 
