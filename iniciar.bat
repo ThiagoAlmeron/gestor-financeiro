@@ -9,6 +9,13 @@ REM ==========================================================
 chcp 65001 > nul
 cd /d "%~dp0"
 
+REM Node.js portatil: se existir a pasta "node" com node.exe dentro do projeto,
+REM ela e usada no lugar de um Node instalado (funciona sem administrador).
+if exist "%~dp0node\node.exe" (
+  set "PATH=%~dp0node;%PATH%"
+  echo Usando o Node.js portatil da pasta node\
+)
+
 where node > nul 2> nul
 if errorlevel 1 (
   echo [ERRO] Node.js nao encontrado. Instale a versao LTS em https://nodejs.org e rode de novo.

@@ -72,6 +72,13 @@ gestor-financeiro/
 
 Com o Node.js e o MongoDB prontos, dê dois cliques em **`iniciar.bat`** na raiz do projeto. Ele instala as dependências, cria o `backend/.env` (na primeira execução também popula o banco com exemplos) e abre a API e o Angular em duas janelas. Se for usar o Atlas, crie o `backend/.env` com a sua string antes de rodar. Os passos manuais estão abaixo.
 
+### Rodar em outro PC sem instalar nada (MongoDB Atlas + Node portátil)
+
+1. Use um banco no **MongoDB Atlas** (gratuito) e coloque a string de conexão em `backend/.env` (`MONGODB_URI=mongodb+srv://...`).
+2. Baixe o Node.js em ZIP ("Windows Binary (.zip)" em nodejs.org), extraia e renomeie a pasta para **`node`**, dentro da raiz do projeto (fica `node/node.exe`). O `iniciar.bat` usa esse Node automaticamente, sem precisar de administrador.
+3. Rode `popular-banco.bat` uma vez para inserir os exemplos no Atlas.
+4. Copie a pasta inteira do projeto (já com `node/`, `backend/.env` e os `node_modules`) para um pendrive. No outro PC, basta dar dois cliques em `iniciar.bat`; só é preciso ter internet para acessar o Atlas.
+
 ### 1. Backend
 
 ```bash
